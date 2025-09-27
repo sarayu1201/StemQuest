@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Progress & Leaderboard - STEM Explorer</title>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<!-- AOS Animation Library -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+  :root {
+    --primary: #4361ee;
+    --secondary: #3f37c9;
+    --accent: #4cc9f0;
+    --dark: #1a1a2e;
+    --light: #f8f9fa;
+    --success: #4caf50;
+    --warning: #ff9800;
+    --danger: #f44336;
+    --gray: #6c757d;
+    --light-gray: #e9ecef;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* Navigation */
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 3rem;
+  }
+  
+  .logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--primary);
+  }
+  
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+  
+  .nav-menu a {
+    font-weight: 500;
+    color: var(--dark);
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-menu a:hover {
+    color: var(--primary);
+  }
+  
+  .nav-menu a[aria-current="page"] {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  
+  .nav-menu a[aria-current="page"]::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 2px;
+  }
+  
+  /* Header */
+  .page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .intro {
+    font-size: 1.2rem;
+    color: var(--gray);
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  /* Progress Sections */
+  .progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  .progress-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .progress-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+  
+  .progress-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+  }
+  
+  /* Badge List */
+  .badge-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .badge-item {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    cursor: default;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(67, 97, 238, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .badge-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: all 0.5s ease;
+  }
+  
+  .badge-item:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.5);
+  }
+  
+  .badge-item:hover::before {
+    left: 100%;
+  }
+  
+  .badge-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .badge-name {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* Different shapes for badges */
+  .rhombus {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  
+  .circle {
+    border-radius: 50%;
+  }
+  
+  /* .square {
+    Square by default
+  } */
+  
+  .hexagon {
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+  }
+  
+  /* Leaderboard styles */
+  .leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .leaderboard-item {
+    font-size: 1.1rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default;
+    transition: all 0.3s ease;
+  }
+  
+  .leaderboard-item:nth-child(odd) {
+    background-color: var(--light-gray);
+  }
+  
+  .leaderboard-item:hover {
+    background: linear-gradient(90deg, rgba(67, 97, 238, 0.1), rgba(76, 201, 240, 0.1));
+    transform: translateX(5px);
+  }
+  
+  .leaderboard-rank {
+    font-weight: 900;
+    color: var(--primary);
+    width: 3rem;
+    text-align: center;
+    font-size: 1.3rem;
+  }
+  
+  .leaderboard-name {
+    flex-grow: 1;
+    padding-left: 1.2rem;
+    text-transform: capitalize;
+  }
+  
+  .leaderboard-points {
+    font-weight: 700;
+    color: var(--secondary);
+    min-width: 60px;
+    text-align: right;
+  }
+  
+  /* Stats Section */
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  .stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  }
+  
+  .stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .stat-label {
+    color: var(--gray);
+    font-size: 1rem;
+  }
+  
+  /* Progress Bars */
+  .progress-track {
+    margin-top: 2rem;
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+  
+  .progress-item {
+    margin-bottom: 1.5rem;
+  }
+  
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  
+  .progress-bar {
+    height: 10px;
+    background: var(--light-gray);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 5px;
+    width: 0%;
+    transition: width 1s ease-in-out;
+  }
+  
+  /* Back Link */
+  .back-link {
+    margin-top: 3rem;
+    text-align: center;
+  }
+  
+  .back-link a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--primary);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    background: rgba(67, 97, 238, 0.1);
+  }
+  
+  .back-link a:hover {
+    background: rgba(67, 97, 238, 0.2);
+    transform: translateX(-5px);
+  }
+  
+  .back-link a i {
+    margin-right: 0.5rem;
+    transition: transform 0.3s ease;
+  }
+  
+  .back-link a:hover i {
+    transform: translateX(-3px);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 968px) {
+    .nav-container {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .nav-menu {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    body {
+      padding: 1.5rem;
+    }
+    
+    h1 {
+      font-size: 2.2rem;
+    }
+    
+    .intro {
+      font-size: 1.1rem;
+    }
+    
+    .progress-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .badge-list {
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+    
+    .stats-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+    
+    .section-title {
+      font-size: 1.4rem;
+    }
+    
+    .progress-section {
+      padding: 1.5rem;
+    }
+    
+    .stats-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .badge-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav class="nav-container" data-aos="fade-down">
+      <div class="logo">STEM Explorer</div>
+      <ul class="nav-menu">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="student-login.html">Login/Register</a></li>
+        <li><a href="subjects.html">Subjects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="progress.html" aria-current="page">Progress & Leaderboard</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+
+    <header class="page-header" data-aos="fade-up">
+      <h1>Your Progress & Leaderboard</h1>
+      <p class="intro">Celebrate your achievements and see where you stand amongst your friends! Keep learning, keep competing!</p>
+    </header>
+
+    <!-- Stats Section -->
+    <div class="stats-container" data-aos="fade-up" data-aos-delay="100">
+      <div class="stat-card" data-aos="fade-right" data-aos-delay="200">
+        <div class="stat-value">1,250</div>
+        <div class="stat-label">Total Points</div>
+      </div>
+      <div class="stat-card" data-aos="fade-right" data-aos-delay="300">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Badges Earned</div>
+      </div>
+      <div class="stat-card" data-aos="fade-left" data-aos-delay="300">
+        <div class="stat-value">#6</div>
+        <div class="stat-label">Global Rank</div>
+      </div>
+      <div class="stat-card" data-aos="fade-left" data-aos-delay="200">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+    </div>
+
+    <div class="progress-grid">
+      <!-- Badges Section -->
+      <section class="progress-section" aria-label="Earned Badges" data-aos="fade-right" data-aos-delay="200">
+        <h2 class="section-title">Earned Badges</h2>
+        <ul class="badge-list" id="badgeList">
+          <!-- badges inserted by JS -->
+        </ul>
+      </section>
+
+      <!-- Leaderboard Section -->
+      <section class="progress-section" aria-label="Leaderboard Rankings" data-aos="fade-left" data-aos-delay="200">
+        <h2 class="section-title">Leaderboard</h2>
+        <ul class="leaderboard-list" id="leaderboardList">
+          <!-- leaderboard inserted by JS -->
+        </ul>
+      </section>
+    </div>
+
+    <!-- Progress Track Section -->
+    <div class="progress-track" data-aos="fade-up" data-aos-delay="300">
+      <h2 class="section-title">Learning Progress</h2>
+      
+      <div class="progress-item">
+        <div class="progress-info">
+          <span>Mathematics</span>
+          <span>75%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" data-width="75"></div>
+        </div>
+      </div>
+      
+      <div class="progress-item">
+        <div class="progress-info">
+          <span>Science</span>
+          <span>60%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" data-width="60"></div>
+        </div>
+      </div>
+      
+      <div class="progress-item">
+        <div class="progress-info">
+          <span>Technology</span>
+          <span>45%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" data-width="45"></div>
+        </div>
+      </div>
+      
+      <div class="progress-item">
+        <div class="progress-info">
+          <span>Engineering</span>
+          <span>30%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" data-width="30"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="back-link" aria-label="Back to subjects page" data-aos="fade-up" data-aos-delay="400">
+      <a href="subjects.html">
+        <i class="fas fa-arrow-left"></i> Back to Subjects
+      </a>
+    </nav>
+  </div>
+
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS library for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+      
+      // Animate progress bars
+      setTimeout(() => {
+        const progressFills = document.querySelectorAll('.progress-fill');
+        progressFills.forEach(fill => {
+          const width = fill.getAttribute('data-width');
+          fill.style.width = `${width}%`;
+        });
+      }, 500);
+      
+      // Badge data
+      const badgeShapes = ["rhombus", "circle", "square", "hexagon"];
+      
+      const badges = [
+        { name: "Science Whiz", icon: "🧪", shapeIndex: 0 },
+        { name: "Math Master", icon: "📐", shapeIndex: 1 },
+        { name: "Tech Tinkerer", icon: "💻", shapeIndex: 2 },
+        { name: "Engineering Explorer", icon: "🛠️", shapeIndex: 3 },
+        { name: "Quiz Champion", icon: "🏆", shapeIndex: 0 },
+        { name: "Fast Learner", icon: "⚡", shapeIndex: 1 }
+      ];
+      
+      const leaderboard = [
+        { rank: 1, name: "Ananya", points: 1350 },
+        { rank: 2, name: "Rahul", points: 1280 },
+        { rank: 3, name: "Sita", points: 1200 },
+        { rank: 4, name: "Karan", points: 1150 },
+        { rank: 5, name: "Meera", points: 1100 },
+        { rank: 6, name: "You", points: 1050, highlight: true },
+        { rank: 7, name: "Vikram", points: 980 },
+        { rank: 8, name: "Priya", points: 920 },
+        { rank: 9, name: "Amit", points: 870 },
+        { rank: 10, name: "Lina", points: 820 }
+      ];
+      
+      // Render badges
+      const badgeList = document.getElementById('badgeList');
+      badges.forEach(badge => {
+        const li = document.createElement('li');
+        li.classList.add('badge-item', badgeShapes[badge.shapeIndex]);
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', `${badge.name} badge`);
+        li.setAttribute('data-aos', 'zoom-in');
+        
+        li.innerHTML = `
+          <div class="badge-icon" aria-hidden="true">${badge.icon}</div>
+          <div class="badge-name">${badge.name}</div>
+        `;
+        badgeList.appendChild(li);
+      });
+      
+      // Render leaderboard
+      const leaderboardList = document.getElementById('leaderboardList');
+      leaderboard.forEach((player, index) => {
+        const li = document.createElement('li');
+        li.classList.add('leaderboard-item');
+        if (player.highlight) {
+          li.style.background = 'linear-gradient(90deg, rgba(67, 97, 238, 0.2), rgba(76, 201, 240, 0.2))';
+          li.style.fontWeight = '700';
+        }
+        li.setAttribute('data-aos', 'fade-up');
+        li.setAttribute('data-aos-delay', `${100 + (index * 50)}`);
+        
+        li.innerHTML = `
+          <span class="leaderboard-rank">${player.rank}</span>
+          <span class="leaderboard-name">${player.name}</span>
+          <span class="leaderboard-points">${player.points} pts</span>
+        `;
+        leaderboardList.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

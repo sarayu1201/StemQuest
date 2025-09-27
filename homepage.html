@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEM Explorer - Home</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --accent: #4cc9f0;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --success: #4caf50;
+      --warning: #ff9800;
+      --danger: #f44336;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 100;
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+    }
+    
+    #nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    #nav-menu li {
+      position: relative;
+    }
+    
+    #nav-menu li a {
+      color: white;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    #nav-menu li a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.5s ease;
+      z-index: -1;
+    }
+    
+    #nav-menu li a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    #nav-menu li a:hover::before {
+      left: 100%;
+    }
+    
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 2rem;
+    }
+    
+    /* Section Styles */
+    .section-center {
+      text-align: center;
+      padding: 3rem 1rem;
+      margin: 2rem auto;
+      max-width: 1000px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .section-center:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    
+    .section-center h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .section-center h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    
+    .section-center p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+    
+    /* Card Container */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 3rem auto;
+      max-width: 1200px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      flex: 1;
+      min-width: 300px;
+      max-width: 450px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    
+    /* Subject List Styles */
+    #subject-list {
+      list-style: none;
+      text-align: left;
+      margin: 1.5rem 0;
+    }
+    
+    #subject-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    #subject-list li:last-child {
+      border-bottom: none;
+    }
+    
+    #subject-list li i {
+      margin-right: 0.8rem;
+      color: var(--primary);
+      transition: all 0.3s ease;
+    }
+    
+    #subject-list li:hover {
+      transform: translateX(5px);
+      color: var(--primary);
+    }
+    
+    #subject-list li:hover i {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+    
+    /* Button Styles */
+    button {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.5s ease;
+      z-index: -1;
+    }
+    
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+    }
+    
+    button:hover::before {
+      left: 100%;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: auto;
+    }
+    
+    /* Animations */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .float-animation {
+      animation: float 5s ease-in-out infinite;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      #nav-menu {
+        gap: 0.8rem;
+      }
+      
+      #nav-menu li a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      
+      .section-center {
+        padding: 2rem 1rem;
+        margin: 1.5rem auto;
+      }
+      
+      .section-center h2 {
+        font-size: 2rem;
+      }
+      
+      .card-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      header {
+        padding: 1rem;
+      }
+      
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      #nav-menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .section-center h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header data-aos="fade-down">
+    <h1>STEM QUEST</h1>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="student-login.html">Login/Register</a></li>
+        <li><a href="subjects.html">Subjects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="teacher-login.html">Teacher/Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <main>
+    <section class="section-center" data-aos="zoom-in" data-aos-delay="100">
+      <h2>Welcome, Young Explorers!</h2>
+      <p>Dive into exciting STEM subjects through fun games, challenges, and interactive lessons—designed for students in grades 6 to 10.</p>
+    </section>
+
+    <section class="card-container">
+      <div class="card" id="subject-card" data-aos="fade-right" data-aos-delay="200">
+        <h3>Explore Subjects</h3>
+        <ul id="subject-list"></ul>
+        <a href="./subjects.html"><button id="btn-lessons">Browse Lessons</button></a>
+      </div>
+      <div class="card" id="games-card" data-aos="fade-left" data-aos-delay="200">
+        <h3>Play Learning Games</h3>
+        <p>Challenge yourself with fun STEM games to boost your skills and earn badges!</p>
+        <a href="./games.html"><button id="btn-play">Start Playing</button></a>
+      </div>
+    </section>
+
+    <section class="section-center" id="progress-section" data-aos="flip-up" data-aos-delay="300">
+      <h3>Track Your Progress</h3>
+      <p>Check your badges, points, and leaderboard standing to see how far you've come!</p>
+      <a href="./progress.html"><button id="btn-progress">View Dashboard</button></a>
+    </section>
+
+    <section class="section-center" id="offline-section" data-aos="flip-down" data-aos-delay="300">
+      <h3>Offline Access & Resources</h3>
+      <p>Download lessons and games to learn anytime, even without internet.</p>
+      <a href="./resources.html"><button id="btn-resources">Explore Resources</button></a>
+    </section>
+  </main>
+
+  <footer data-aos="fade-up">
+    © 2025 STEM Explorer. All rights reserved.
+  </footer>
+
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS library for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+      
+      // Add some dynamic content to the subject list
+      const subjects = [
+        { name: "Mathematics", icon: "fa-calculator" },
+        { name: "Physics", icon: "fa-atom" },
+        { name: "Chemistry", icon: "fa-flask" },
+        { name: "Biology", icon: "fa-dna" },
+        { name: "Computer Science", icon: "fa-laptop-code" },
+        { name: "Engineering", icon: "fa-cogs" }
+      ];
+      
+      const subjectList = document.getElementById('subject-list');
+      
+      subjects.forEach(subject => {
+        const li = document.createElement('li');
+        
+        const icon = document.createElement('i');
+        icon.className = `fas ${subject.icon}`;
+        icon.style.marginRight = "0.8rem";
+        icon.style.color = "var(--primary)";
+        icon.style.transition = "all 0.3s ease";
+        
+        li.appendChild(icon);
+        li.appendChild(document.createTextNode(subject.name));
+        
+        li.style.listStyle = "none";
+        li.style.padding = "0.8rem 0";
+        li.style.borderBottom = "1px solid #f0f0f0";
+        li.style.display = "flex";
+        li.style.alignItems = "center";
+        li.style.cursor = "pointer";
+        li.style.transition = "all 0.3s ease";
+        
+        li.addEventListener('mouseenter', () => {
+          li.style.transform = "translateX(5px)";
+          li.style.color = "var(--primary)";
+          icon.style.transform = "translateX(3px)";
+          icon.style.color = "var(--accent)";
+        });
+        
+        li.addEventListener('mouseleave', () => {
+          li.style.transform = "translateX(0)";
+          li.style.color = "";
+          icon.style.transform = "translateX(0)";
+          icon.style.color = "var(--primary)";
+        });
+        
+        subjectList.appendChild(li);
+      });
+      
+      // Add click events to buttons for demonstration
+      const buttons = document.querySelectorAll('button');
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "";
+          }, 200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

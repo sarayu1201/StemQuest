@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-key="pageTitle">Cell Structure and Function</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9fafb;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2rem 3rem;
+    }
+    .language-switcher {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 0.5rem;
+      background: #eef2ff;
+      border-radius: 8px;
+    }
+    .language-switcher button {
+      background: #4338ca;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin: 0.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .language-switcher button:hover { background: #312e81; }
+    .language-switcher button.active { background: #065f46; border-bottom: 3px solid #10b981;}
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { font-size: 2.4rem; color: #065f46; }
+    header p { color: #475569; font-size: 1.1rem; }
+    section { margin-bottom: 2.5rem; }
+    section h2 {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+      color: #047857;
+      border-bottom: 3px solid #10b981;
+      display: inline-block;
+      padding-bottom: 0.2rem;
+    }
+    p { margin-bottom: 1rem; }
+    figure { text-align: center; margin: 1.2rem auto; }
+    figure img {
+      max-width: 35%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: #64748b; }
+    ul { margin-left: 1.5rem; margin-bottom: 1rem; }
+    hr { margin: 2rem 0; border: none; border-top: 2px dashed #cbd5e1; }
+    .summary { background: #ecfdf5; padding: 1rem; border-left: 6px solid #059669; border-radius: 8px; }
+    .practice { background: #fef9c3; padding: 1rem; border-left: 6px solid #ca8a04; border-radius: 8px; }
+    nav.back-link { margin-top: 2rem; text-align: center; font-weight: 600; }
+    nav.back-link a { text-decoration: none; color: #065f46; }
+    nav.back-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="language-switcher">
+    <button onclick="changeLanguage('en')" class="active">English</button>
+    <button onclick="changeLanguage('hi')">हिन्दी</button>
+    <button onclick="changeLanguage('te')">తెలుగు</button>
+    <button onclick="changeLanguage('mr')">मराठी</button>
+    <button onclick="changeLanguage('or')">ଓଡ଼ିଆ</button>
+    <button onclick="changeLanguage('ta')">தமிழ்</button>
+  </div>
+
+  <header>
+    <h1 data-key="mainHeader">Cell Structure and Function</h1>
+    <p data-key="subHeader">Discover the building blocks of life, including cell types and their functions</p>
+  </header>
+
+  <section>
+    <h2 data-key="introHeader">Introduction</h2>
+    <p data-key="introParagraph">The <strong>cell</strong> is the basic structural and functional unit of life. All organisms are made up of cells, which carry out essential processes for survival. Cells may exist as single units (unicellular organisms) or as part of complex organisms (multicellular).</p>
+    <figure>
+      <img src="cell-structure.jpg" alt="Cell structure overview">
+      <figcaption data-key="figCap1">Cells are the fundamental units of life</figcaption>
+    </figure>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2 data-key="typesHeader">Types of Cells</h2>
+    <ul>
+      <li data-key="prokaryotic"><strong>Prokaryotic Cells</strong>: Simple cells without a true nucleus (e.g., bacteria). DNA is free in the cytoplasm.</li>
+      <li data-key="eukaryotic"><strong>Eukaryotic Cells</strong>: More complex, with a true nucleus and membrane-bound organelles (e.g., plants, animals, fungi).</li>
+    </ul>
+    <figure>
+      <img src="cell-eukaryotes-vs-prokaryotes.jpg" alt="Prokaryotic vs Eukaryotic cells">
+      <figcaption data-key="figCap2">Comparison between prokaryotic and eukaryotic cells</figcaption>
+    </figure>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2 data-key="theoryHeader">Cell Theory</h2>
+    <p data-key="theoryIntro">The cell theory states:</p>
+    <ul>
+      <li data-key="theoryPoint1">All living organisms are composed of one or more cells.</li>
+      <li data-key="theoryPoint2">The cell is the basic unit of structure and function in living organisms.</li>
+      <li data-key="theoryPoint3">All cells arise from pre-existing cells.</li>
+    </ul>
+    <figure>
+      <img src="cell-theory.jpg" alt="Cell theory">
+      <figcaption data-key="figCap3">Foundational principles of cell theory</figcaption>
+    </figure>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2 data-key="organellesHeader">Cell Organelles and Functions</h2>
+    <p data-key="organellesIntro">Eukaryotic cells contain specialized structures called <strong>organelles</strong> that perform different functions:</p>
+    <ul>
+      <li data-key="nucleus"><strong>Nucleus</strong>: Control center; stores DNA.</li>
+      <li data-key="mitochondria"><strong>Mitochondria</strong>: Powerhouse of the cell; generates energy (ATP).</li>
+      <li data-key="chloroplasts"><strong>Chloroplasts</strong> (plants only): Carry out photosynthesis.</li>
+      <li data-key="er"><strong>Endoplasmic Reticulum (ER)</strong>: Rough ER helps make proteins; Smooth ER makes lipids.</li>
+      <li data-key="golgi"><strong>Golgi Apparatus</strong>: Modifies and packages proteins.</li>
+      <li data-key="lysosomes"><strong>Lysosomes</strong>: Contain enzymes to break down waste.</li>
+    </ul>
+    <figure>
+      <img src="cell-organells.webp" alt="Cell organelles">
+      <figcaption data-key="figCap4">Major organelles in a typical eukaryotic cell</figcaption>
+    </figure>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2 data-key="plantAnimalHeader">Plant vs. Animal Cells</h2>
+    <p data-key="plantAnimalIntro">Although both are eukaryotic, there are some key differences:</p>
+    <ul>
+      <li data-key="plantFeatures">Plant cells have a <strong>cell wall</strong>, chloroplasts, and a large central vacuole.</li>
+      <li data-key="animalFeatures">Animal cells lack a cell wall and chloroplasts but have smaller vacuoles and centrioles.</li>
+    </ul>
+    <figure>
+      <img src="plant-vs-animal-cell.webp" alt="Plant vs Animal cells">
+      <figcaption data-key="figCap5">Differences between plant and animal cells</figcaption>
+    </figure>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2 data-key="summaryHeader">Summary</h2>
+    <div class="summary">
+      <p data-key="summaryParagraph">Cells are the fundamental units of life. Prokaryotic cells are simple and lack a nucleus, while eukaryotic cells are complex and contain organelles. Plant and animal cells share similarities but also key differences like the presence of a cell wall and chloroplasts in plants.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-key="practiceHeader">Practice Questions</h2>
+    <div class="practice">
+      <ul>
+        <li data-key="q1">What are the main differences between prokaryotic and eukaryotic cells?</li>
+        <li data-key="q2">Why are mitochondria called the "powerhouse of the cell"?</li>
+        <li data-key="q3">List three organelles found only in plant cells.</li>
+        <li data-key="q4">Explain the function of the Golgi apparatus.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="back-link">
+    <a href="science-learning.html" data-key="backLink">&larr; Back to Biology Topics</a>
+  </nav>
+
+<script>
+const translations = {
+  en: {
+    pageTitle: "Cell Structure and Function",
+    mainHeader: "Cell Structure and Function",
+    subHeader: "Discover the building blocks of life, including cell types and their functions",
+    introHeader: "Introduction",
+    introParagraph: "The <strong>cell</strong> is the basic structural and functional unit of life. All organisms are made up of cells, which carry out essential processes for survival. Cells may exist as single units (unicellular organisms) or as part of complex organisms (multicellular).",
+    figCap1: "Cells are the fundamental units of life",
+    typesHeader: "Types of Cells",
+    prokaryotic: "<strong>Prokaryotic Cells</strong>: Simple cells without a true nucleus (e.g., bacteria). DNA is free in the cytoplasm.",
+    eukaryotic: "<strong>Eukaryotic Cells</strong>: More complex, with a true nucleus and membrane-bound organelles (e.g., plants, animals, fungi).",
+    figCap2: "Comparison between prokaryotic and eukaryotic cells",
+    theoryHeader: "Cell Theory",
+    theoryIntro: "The cell theory states:",
+    theoryPoint1: "All living organisms are composed of one or more cells.",
+    theoryPoint2: "The cell is the basic unit of structure and function in living organisms.",
+    theoryPoint3: "All cells arise from pre-existing cells.",
+    figCap3: "Foundational principles of cell theory",
+    organellesHeader: "Cell Organelles and Functions",
+    organellesIntro: "Eukaryotic cells contain specialized structures called <strong>organelles</strong> that perform different functions:",
+    nucleus: "<strong>Nucleus</strong>: Control center; stores DNA.",
+    mitochondria: "<strong>Mitochondria</strong>: Powerhouse of the cell; generates energy (ATP).",
+    chloroplasts: "<strong>Chloroplasts</strong> (plants only): Carry out photosynthesis.",
+    er: "<strong>Endoplasmic Reticulum (ER)</strong>: Rough ER helps make proteins; Smooth ER makes lipids.",
+    golgi: "<strong>Golgi Apparatus</strong>: Modifies and packages proteins.",
+    lysosomes: "<strong>Lysosomes</strong>: Contain enzymes to break down waste.",
+    figCap4: "Major organelles in a typical eukaryotic cell",
+    plantAnimalHeader: "Plant vs. Animal Cells",
+    plantAnimalIntro: "Although both are eukaryotic, there are some key differences:",
+    plantFeatures: "Plant cells have a <strong>cell wall</strong>, chloroplasts, and a large central vacuole.",
+    animalFeatures: "Animal cells lack a cell wall and chloroplasts but have smaller vacuoles and centrioles.",
+    figCap5: "Differences between plant and animal cells",
+    summaryHeader: "Summary",
+    summaryParagraph: "Cells are the fundamental units of life. Prokaryotic cells are simple and lack a nucleus, while eukaryotic cells are complex and contain organelles. Plant and animal cells share similarities but also key differences like the presence of a cell wall and chloroplasts in plants.",
+    practiceHeader: "Practice Questions",
+    q1: "What are the main differences between prokaryotic and eukaryotic cells?",
+    q2: "Why are mitochondria called the 'powerhouse of the cell'?",
+    q3: "List three organelles found only in plant cells.",
+    q4: "Explain the function of the Golgi apparatus.",
+    backLink: "&larr; Back to Biology Topics"
+  },
+  hi: {
+    pageTitle: "कोशिका संरचना और कार्य",
+    mainHeader: "कोशिका संरचना और कार्य",
+    subHeader: "जीवन के निर्माण खंडों की खोज करें, जिसमें कोशिका प्रकार और उनके कार्य शामिल हैं",
+    introHeader: "परिचय",
+    introParagraph: "<strong>कोशिका</strong> जीवन की मूल संरचनात्मक और कार्यात्मक इकाई है। सभी जीव कोशिकाओं से बने होते हैं, जो जीवित रहने के लिए आवश्यक प्रक्रियाएं करते हैं। कोशिकाएं एकल इकाइयों (एककोशिकीय जीव) या जटिल जीवों (बहुकोशिकीय) के हिस्से के रूप में मौजूद हो सकती हैं।",
+    figCap1: "कोशिकाएं जीवन की मौलिक इकाइयां हैं",
+    typesHeader: "कोशिकाओं के प्रकार",
+    prokaryotic: "<strong>प्रोकार्योटिक कोशिकाएं</strong>: एक वास्तविक केंद्रक के बिना सरल कोशिकाएं (जैसे, बैक्टीरिया)। डीएनए कोशिका द्रव्य में स्वतंत्र होता है।",
+    eukaryotic: "<strong>यूकेरियोटिक कोशिकाएं</strong>: अधिक जटिल, एक वास्तविक केंद्रक और झिल्ली-बद्ध ऑर्गेनेल के साथ (जैसे, पौधे, जानवर, कवक)।",
+    figCap2: "प्रोकार्योटिक और यूकेरियोटिक कोशिकाओं के बीच तुलना",
+    theoryHeader: "कोशिका सिद्धांत",
+    theoryIntro: "कोशिका सिद्धांत कहता है:",
+    theoryPoint1: "सभी जीवित जीव एक या एक से अधिक कोशिकाओं से बने होते हैं।",
+    theoryPoint2: "कोशिका जीवित जीवों में संरचना और कार्य की मूल इकाई है।",
+    theoryPoint3: "सभी कोशिकाएं पहले से मौजूद कोशिकाओं से उत्पन्न होती हैं।",
+    figCap3: "कोशिका सिद्धांत के मूलभूत सिद्धांत",
+    organellesHeader: "कोशिका ऑर्गेनेल और कार्य",
+    organellesIntro: "यूकेरियोटिक कोशिकाओं में <strong>ऑर्गेनेल</strong> नामक विशेष संरचनाएं होती हैं जो विभिन्न कार्य करती हैं:",
+    nucleus: "<strong>केंद्रक</strong>: नियंत्रण केंद्र; डीएनए संग्रहीत करता है।",
+    mitochondria: "<strong>माइटोकॉन्ड्रिया</strong>: कोशिका का पावरहाउस; ऊर्जा (एटीपी) उत्पन्न करता है।",
+    chloroplasts: "<strong>क्लोरोप्लास्ट</strong> (केवल पौधे): प्रकाश संश्लेषण करते हैं।",
+    er: "<strong>एंडोप्लाज्मिक रेटिकुलम (ईआर)</strong>: रफ ईआर प्रोटीन बनाने में मदद करता है; स्मूथ ईआर लिपिड बनाता है।",
+    golgi: "<strong>गोल्गी उपकरण</strong>: प्रोटीन को संशोधित और पैकेज करता है।",
+    lysosomes: "<strong>लाइसोसोम</strong>: अपशिष्ट को तोड़ने के लिए एंजाइम होते हैं।",
+    figCap4: "एक सामान्य यूकेरियोटिक कोशिका में प्रमुख ऑर्गेनेल",
+    plantAnimalHeader: "पौधे बनाम पशु कोशिकाएं",
+    plantAnimalIntro: "हालांकि दोनों यूकेरियोटिक हैं, कुछ प्रमुख अंतर हैं:",
+    plantFeatures: "पौधे की कोशिकाओं में एक <strong>कोशिका भित्ति</strong>, क्लोरोप्लास्ट और एक बड़ी केंद्रीय रिक्तिका होती है।",
+    animalFeatures: "पशु कोशिकाओं में कोशिका भित्ति और क्लोरोप्लास्ट की कमी होती है, लेकिन छोटी रिक्तिकाएं और सेंट्रीओल होते हैं।",
+    figCap5: "पौधे और पशु कोशिकाओं के बीच अंतर",
+    summaryHeader: "सारांश",
+    summaryParagraph: "कोशिकाएं जीवन की मौलिक इकाइयां हैं। प्रोकार्योटिक कोशिकाएं सरल होती हैं और उनमें केंद्रक नहीं होता, जबकि यूकेरियोटिक कोशिकाएं जटिल होती हैं और उनमें ऑर्गेनेल होते हैं। पौधे और पशु कोशिकाओं में समानताएं होती हैं, लेकिन पौधे की कोशिकाओं में कोशिका भित्ति और क्लोरोप्लास्ट जैसे प्रमुख अंतर भी होते हैं।",
+    practiceHeader: "अभ्यास प्रश्न",
+    q1: "प्रोकार्योटिक और यूकेरियोटिक कोशिकाओं के बीच मुख्य अंतर क्या हैं?",
+    q2: "माइटोकॉन्ड्रिया को 'कोशिका का पावरहाउस' क्यों कहा जाता है?",
+    q3: "केवल पौधे की कोशिकाओं में पाए जाने वाले तीन ऑर्गेनेल की सूची बनाएं।",
+    q4: "गोल्गी उपकरण के कार्य की व्याख्या करें।",
+    backLink: "&larr; जीव विज्ञान विषयों पर वापस जाएं"
+  },
+  te: {
+    pageTitle: "కణ నిర్మాణం మరియు విధి",
+    mainHeader: "కణ నిర్మాణం మరియు విధి",
+    subHeader: "జీవితం యొక్క నిర్మాణ విభాగాలను కనుగొనండి, కణ రకాలు మరియు వాటి విధులతో సహా",
+    introHeader: "పరిచయం",
+    introParagraph: "<strong>కణం</strong> జీవితం యొక్క ప్రాథమిక నిర్మాణాత్మక మరియు క్రియాత్మక ప్రమాణం. అన్ని జీవులు కణాలతో నిర్మించబడ్డాయి, ఇవి మనుగడకు అవసరమైన ప్రక్రియలను నిర్వహిస్తాయి. కణాలు ఒకే యూనిట్లుగా (ఏకకణ జీవులు) లేదా సంక్లిష్ట జీవుల (బహుకణ) భాగంగా ఉండవచ్చు.",
+    figCap1: "కణాలు జీవితానికి ప్రాథమిక యూనిట్లు",
+    typesHeader: "కణాల రకాలు",
+    prokaryotic: "<strong>ప్రొకార్యోటిక్ కణాలు</strong>: నిజమైన కేంద్రకం లేని సాధారణ కణాలు (ఉదా., బ్యాక్టీరియా). DNA సైటోప్లాజంలో స్వేచ్ఛగా ఉంటుంది.",
+    eukaryotic: "<strong>యూకారియోటిక్ కణాలు</strong>: మరింత సంక్లిష్టమైనవి, నిజమైన కేంద్రకం మరియు పొర-బంధిత కణాంగాలతో (ఉదా., మొక్కలు, జంతువులు, శిలీంధ్రాలు).",
+    figCap2: "ప్రొకార్యోటిక్ మరియు యూకారియోటిక్ కణాల మధ్య పోలిక",
+    theoryHeader: "కణ సిద్ధాంతం",
+    theoryIntro: "కణ సిద్ధాంతం ఇలా చెబుతుంది:",
+    theoryPoint1: "అన్ని జీవులు ఒకటి లేదా అంతకంటే ఎక్కువ కణాలతో కూడి ఉంటాయి.",
+    theoryPoint2: "జీవులలో నిర్మాణం మరియు పనితీరు యొక్క ప్రాథమిక యూనిట్ కణం.",
+    theoryPoint3: "అన్ని కణాలు ముందుగా ఉన్న కణాల నుండి ఉత్పన్నమవుతాయి.",
+    figCap3: "కణ సిద్ధాంతం యొక్క పునాది సూత్రాలు",
+    organellesHeader: "కణాంగాలు మరియు విధులు",
+    organellesIntro: "యూకారియోటిక్ కణాలలో <strong>కణాంగాలు</strong> అని పిలువబడే ప్రత్యేక నిర్మాణాలు ఉంటాయి, ఇవి వేర్వేరు విధులను నిర్వహిస్తాయి:",
+    nucleus: "<strong>కేంద్రకం</strong>: నియంత్రణ కేంద్రం; DNAను నిల్వ చేస్తుంది.",
+    mitochondria: "<strong>మైటోకాండ్రియా</strong>: కణం యొక్క పవర్‌హౌస్; శక్తిని (ATP) ఉత్పత్తి చేస్తుంది.",
+    chloroplasts: "<strong>క్లోరోప్లాస్ట్‌లు</strong> (మొక్కలు మాత్రమే): కిరణజన్య సంయోగక్రియను నిర్వహిస్తాయి.",
+    er: "<strong>ఎండోప్లాస్మిక్ రెటిక్యులం (ER)</strong>: రఫ్ ER ప్రోటీన్‌లను తయారు చేయడానికి సహాయపడుతుంది; స్మూత్ ER లిపిడ్‌లను తయారు చేస్తుంది.",
+    golgi: "<strong>గాల్గి ఉపకరణం</strong>: ప్రోటీన్‌లను సవరించి ప్యాకేజీ చేస్తుంది.",
+    lysosomes: "<strong>లైసోజోములు</strong>: వ్యర్థాలను విచ్ఛిన్నం చేయడానికి ఎంజైమ్‌లను కలిగి ఉంటాయి.",
+    figCap4: "ఒక సాధారణ యూకారియోటిక్ కణంలోని ప్రధాన కణాంగాలు",
+    plantAnimalHeader: "మొక్క కణాలు vs. జంతు కణాలు",
+    plantAnimalIntro: "రెండూ యూకారియోటిక్ అయినప్పటికీ, కొన్ని ముఖ్యమైన తేడాలు ఉన్నాయి:",
+    plantFeatures: "మొక్క కణాలకు <strong>కణ గోడ</strong>, క్లోరోప్లాస్ట్‌లు మరియు పెద్ద కేంద్ర వాక్యూల్ ఉంటాయి.",
+    animalFeatures: "జంతు కణాలకు కణ గోడ మరియు క్లోరోప్లాస్ట్‌లు లేవు కానీ చిన్న వాక్యూల్స్ మరియు సెంట్రియోల్స్ ఉంటాయి.",
+    figCap5: "మొక్క మరియు జంతు కణాల మధ్య తేడాలు",
+    summaryHeader: "సారాంశం",
+    summaryParagraph: "కణాలు జీవితానికి ప్రాథమిక యూనిట్లు. ప్రొకార్యోటిక్ కణాలు సరళమైనవి మరియు కేంద్రకం లేనివి, అయితే యూకారియోటిక్ కణాలు సంక్లిష్టమైనవి మరియు కణాంగాలను కలిగి ఉంటాయి. మొక్క మరియు జంతు కణాలు సారూప్యతలను పంచుకుంటాయి కానీ మొక్కలలో కణ గోడ మరియు క్లోరోప్లాస్ట్‌ల ఉనికి వంటి కీలక తేడాలు కూడా ఉన్నాయి.",
+    practiceHeader: "అభ్యాస ప్రశ్నలు",
+    q1: "ప్రొకార్యోటిక్ మరియు యూకారియోటిక్ కణాల మధ్య ప్రధాన తేడాలు ఏమిటి?",
+    q2: "మైటోకాండ్రియాను 'కణం యొక్క పవర్‌హౌస్' అని ఎందుకు పిలుస్తారు?",
+    q3: "మొక్క కణాలలో మాత్రమే కనిపించే మూడు కణాంగాలను జాబితా చేయండి.",
+    q4: "గాల్గి ఉపకరణం యొక్క పనితీరును వివరించండి.",
+    backLink: "&larr; జీవశాస్త్ర అంశాలకు తిరిగి వెళ్లండి"
+  },
+  mr: {
+    pageTitle: "पेशी रचना आणि कार्य",
+    mainHeader: "पेशी रचना आणि कार्य",
+    subHeader: "पेशींचे प्रकार आणि त्यांच्या कार्यांसह जीवनाचे बिल्डिंग ब्लॉक्स शोधा",
+    introHeader: "परिचय",
+    introParagraph: "<strong>पेशी</strong> हे जीवनाचे मूलभूत संरचनात्मक आणि कार्यात्मक एकक आहे. सर्व जीव पेशींपासून बनलेले असतात, जे जगण्यासाठी आवश्यक प्रक्रिया पार पाडतात. पेशी एकल युनिट्स (एकपेशीय जीव) किंवा जटिल जीवांचा (बहुपेशीय) भाग म्हणून अस्तित्वात असू शकतात.",
+    figCap1: "पेशी हे जीवनाचे मूलभूत एकक आहेत",
+    typesHeader: "पेशींचे प्रकार",
+    prokaryotic: "<strong>प्रोकेरियोटिक पेशी</strong>: केंद्रकाशिवाय साध्या पेशी (उदा. जीवाणू). डीएनए सायटोप्लाझममध्ये मुक्त असतो.",
+    eukaryotic: "<strong>युकेरियोटिक पेशी</strong>: अधिक जटिल, केंद्रक आणि पडदा-बद्ध ऑर्गेनेल्ससह (उदा. वनस्पती, प्राणी, बुरशी).",
+    figCap2: "प्रोकेरियोटिक आणि युकेरियोटिक पेशींमधील तुलना",
+    theoryHeader: "पेशी सिद्धांत",
+    theoryIntro: "पेशी सिद्धांत सांगतो:",
+    theoryPoint1: "सर्व सजीव एक किंवा अधिक पेशींनी बनलेले असतात.",
+    theoryPoint2: "पेशी हे सजीवांमध्ये रचना आणि कार्याचे मूलभूत एकक आहे.",
+    theoryPoint3: "सर्व पेशी पूर्व-अस्तित्वातील पेशींमधून उद्भवतात.",
+    figCap3: "पेशी सिद्धांताची मूलभूत तत्त्वे",
+    organellesHeader: "पेशी ऑर्गेनेल्स आणि कार्ये",
+    organellesIntro: "युकेरियोटिक पेशींमध्ये <strong>ऑर्गेनेल्स</strong> नावाच्या विशेष रचना असतात ज्या विविध कार्ये करतात:",
+    nucleus: "<strong>केंद्रक</strong>: नियंत्रण केंद्र; डीएनए संग्रहित करते.",
+    mitochondria: "<strong>माइटोकॉन्ड्रिया</strong>: पेशीचे पॉवरहाऊस; ऊर्जा (एटीपी) निर्माण करते.",
+    chloroplasts: "<strong>क्लोरोप्लास्ट</strong> (केवळ वनस्पती): प्रकाश संश्लेषण करतात.",
+    er: "<strong>एंडोप्लाज्मिक रेटिकुलम (ईआर)</strong>: रफ ईआर प्रथिने बनविण्यात मदत करते; स्मूथ ईआर लिपिड बनवते.",
+    golgi: "<strong>गोल्गी उपकरण</strong>: प्रथिनांमध्ये बदल करते आणि पॅकेज करते.",
+    lysosomes: "<strong>लायसोसोम</strong>: कचरा तोडण्यासाठी एन्झाईम्स असतात.",
+    figCap4: "एका सामान्य युकेरियोटिक पेशीमधील प्रमुख ऑर्गेनेल्स",
+    plantAnimalHeader: "वनस्पती वि. प्राणी पेशी",
+    plantAnimalIntro: "दोन्ही युकेरियोटिक असले तरी, काही महत्त्वाचे फरक आहेत:",
+    plantFeatures: "वनस्पती पेशींमध्ये <strong>पेशी भित्ती</strong>, क्लोरोप्लास्ट आणि एक मोठी मध्यवर्ती रिक्तिका असते.",
+    animalFeatures: "प्राणी पेशींमध्ये पेशी भित्ती आणि क्लोरोप्लास्ट नसतात परंतु लहान रिक्तिका आणि सेंट्रीओल्स असतात.",
+    figCap5: "वनस्पती आणि प्राणी पेशींमधील फरक",
+    summaryHeader: "सारांश",
+    summaryParagraph: "पेशी हे जीवनाचे मूलभूत एकक आहेत. प्रोकेरियोटिक पेशी साध्या असतात आणि त्यात केंद्रक नसते, तर युकेरियोटिक पेशी जटिल असतात आणि त्यात ऑर्गेनेल्स असतात. वनस्पती आणि प्राणी पेशींमध्ये समानता असते परंतु वनस्पतींमध्ये पेशी भित्ती आणि क्लोरोप्लास्टच्या उपस्थितीसारखे महत्त्वाचे फरक देखील आहेत.",
+    practiceHeader: "सराव प्रश्न",
+    q1: "प्रोकेरियोटिक आणि युकेरियोटिक पेशींमधील मुख्य फरक कोणते आहेत?",
+    q2: "माइटोकॉन्ड्रियाला 'पेशीचे पॉवरहाऊस' का म्हणतात?",
+    q3: "केवळ वनस्पती पेशींमध्ये आढळणाऱ्या तीन ऑर्गेनेलची यादी करा.",
+    q4: "गोल्गी उपकरणाचे कार्य स्पष्ट करा.",
+    backLink: "&larr; जीवशास्त्र विषयांवर परत जा"
+  },
+  or: {
+    pageTitle: "କୋଷ ସଂରଚନା ଏବଂ କାର୍ଯ୍ୟ",
+    mainHeader: "କୋଷ ସଂରଚନା ଏବଂ କାର୍ଯ୍ୟ",
+    subHeader: "ଜୀବନର ନିର୍ମାଣ ବ୍ଲକଗୁଡିକ ଆବିଷ୍କାର କରନ୍ତୁ, କୋଷ ପ୍ରକାର ଏବଂ ସେମାନଙ୍କର କାର୍ଯ୍ୟ ସହିତ",
+    introHeader: "ପରିଚୟ",
+    introParagraph: "<strong>କୋଷ</strong> ହେଉଛି ଜୀବନର ମୌଳିକ ସଂରଚନାତ୍ମକ ଏବଂ କାର୍ଯ୍ୟକାରୀ ଏକକ। ସମସ୍ତ ଜୀବ କୋଷ ଦ୍ୱାରା ଗଠିତ, ଯାହା ବଞ୍ଚିବା ପାଇଁ ଅତ୍ୟାବଶ୍ୟକ ପ୍ରକ୍ରିୟା ସମ୍ପାଦନ କରେ। କୋଷଗୁଡିକ ଏକକ ୟୁନିଟ୍ (ଏକକୋଷୀ ଜୀବ) କିମ୍ବା ଜଟିଳ ଜୀବ (ବହୁକୋଷୀ) ର ଅଂଶ ଭାବରେ ବିଦ୍ୟମାନ ହୋଇପାରେ।",
+    figCap1: "କୋଷଗୁଡିକ ଜୀବନର ମୌଳିକ ଏକକ",
+    typesHeader: "କୋଷର ପ୍ରକାର",
+    prokaryotic: "<strong>ପ୍ରୋକାରିଓଟିକ୍ କୋଷ</strong>: ଏକ ପ୍ରକୃତ ନ୍ୟୁକ୍ଲିୟସ୍ ବିନା ସରଳ କୋଷ (ଯଥା, ବ୍ୟାକ୍ଟେରିଆ)। DNA ସାଇଟୋପ୍ଲାଜମରେ ମୁକ୍ତ ଥାଏ।",
+    eukaryotic: "<strong>ୟୁକାରିଓଟିକ୍ କୋଷ</strong>: ଅଧିକ ଜଟିଳ, ଏକ ପ୍ରକୃତ ନ୍ୟୁକ୍ଲିୟସ୍ ଏବଂ ଝିଲ୍ଲୀ-ବନ୍ଧା ଅଙ୍ଗିକା ସହିତ (ଯଥା, ଉଦ୍ଭିଦ, ପ୍ରାଣୀ, କବକ)।",
+    figCap2: "ପ୍ରୋକାରିଓଟିକ୍ ଏବଂ ୟୁକାରିଓଟିକ୍ କୋଷ ମଧ୍ୟରେ ତୁଳନା",
+    theoryHeader: "କୋଷ ସିଦ୍ଧାନ୍ତ",
+    theoryIntro: "କୋଷ ସିଦ୍ଧାନ୍ତ କହେ:",
+    theoryPoint1: "ସମସ୍ତ ଜୀବନ୍ତ ପ୍ରାଣୀ ଗୋଟିଏ ବା ଏକାଧିକ କୋଷରେ ଗଠିତ।",
+    theoryPoint2: "କୋଷ ହେଉଛି ଜୀବନ୍ତ ପ୍ରାଣୀମାନଙ୍କରେ ସଂରଚନା ଏବଂ କାର୍ଯ୍ୟର ମୌଳିକ ଏକକ।",
+    theoryPoint3: "ସମସ୍ତ କୋଷ ପୂର୍ବ-বিদ্যমান କୋଷରୁ ଉତ୍ପନ୍ନ ହୁଏ।",
+    figCap3: "କୋଷ ସିଦ୍ଧାନ୍ତର ମୂଳଦୁଆ ନୀତି",
+    organellesHeader: "କୋଷ ଅଙ୍ଗିକା ଏବଂ କାର୍ଯ୍ୟ",
+    organellesIntro: "ୟୁକାରିଓଟିକ୍ କୋଷରେ <strong>ଅଙ୍ଗିକା</strong> ନାମକ ବିଶେଷ ସଂରଚନା ରହିଥାଏ ଯାହା ବିଭିନ୍ନ କାର୍ଯ୍ୟ ସମ୍ପାଦନ କରେ:",
+    nucleus: "<strong>ନ୍ୟୁକ୍ଲିୟସ୍</strong>: ନିୟନ୍ତ୍ରଣ କେନ୍ଦ୍ର; DNA ସଂରକ୍ଷଣ କରେ।",
+    mitochondria: "<strong>ମାଇଟୋକଣ୍ଡ୍ରିଆ</strong>: କୋଷର ଶକ୍ତି ଗୃହ; ଶକ୍ତି (ATP) ଉତ୍ପାଦନ କରେ।",
+    chloroplasts: "<strong>କ୍ଲୋରୋପ୍ଲାଷ୍ଟ</strong> (କେବଳ ଉଦ୍ଭିଦ): ଆଲୋକ ସଂଶ୍ଳେଷଣ କରେ।",
+    er: "<strong>ଏଣ୍ଡୋପ୍ଲାଜ୍ମିକ୍ ରେଟିକୁଲମ୍ (ER)</strong>: ରୁକ୍ଷ ER ପ୍ରୋଟିନ୍ ତିଆରିରେ ସାହାଯ୍ୟ କରେ; ସ୍ମୁଥ୍ ER ଲିପିଡ୍ ତିଆରି କରେ।",
+    golgi: "<strong>ଗୋଲ୍ଗି ଉପକରଣ</strong>: ପ୍ରୋଟିନ୍‌କୁ ପରିବର୍ତ୍ତନ ଏବଂ ପ୍ୟାକେଜ୍ କରେ।",
+    lysosomes: "<strong>ଲାଇସୋସୋମ୍</strong>: ବର୍ଜ୍ୟବସ୍ତୁ ଭାଙ୍ଗିବା ପାଇଁ ଏନଜାଇମ୍ ଧାରଣ କରେ।",
+    figCap4: "ଏକ ସାଧାରଣ ୟୁକାରିଓଟିକ୍ କୋଷରେ ମୁଖ୍ୟ ଅଙ୍ଗିକା",
+    plantAnimalHeader: "ଉଦ୍ଭିଦ ବନାମ ପ୍ରାଣୀ କୋଷ",
+    plantAnimalIntro: "ଯଦିଓ ଉଭୟ ୟୁକାରିଓଟିକ୍, କିଛି ମୁଖ୍ୟ ପାର୍ଥକ୍ୟ ଅଛି:",
+    plantFeatures: "ଉଦ୍ଭିଦ କୋଷରେ ଏକ <strong>କୋଷ କାନ୍ଥ</strong>, କ୍ଲୋରୋପ୍ଲାଷ୍ଟ, ଏବଂ ଏକ ବଡ଼ କେନ୍ଦ୍ରୀୟ ଖାଲି ସ୍ଥାନ ଥାଏ।",
+    animalFeatures: "ପ୍ରାଣୀ କୋଷରେ କୋଷ କାନ୍ଥ ଏବଂ କ୍ଲୋରୋପ୍ଲାଷ୍ଟ ନଥାଏ କିନ୍ତୁ ଛୋଟ ଖାଲି ସ୍ଥାନ ଏବଂ ସେଣ୍ଟ୍ରିଓଲ୍ ଥାଏ।",
+    figCap5: "ଉଦ୍ଭିଦ ଏବଂ ପ୍ରାଣୀ କୋଷ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ",
+    summaryHeader: "ସାରାଂଶ",
+    summaryParagraph: "କୋଷଗୁଡିକ ଜୀବନର ମୌଳିକ ଏକକ। ପ୍ରୋକାରିଓଟିକ୍ କୋଷଗୁଡିକ ସରଳ ଏବଂ ନ୍ୟୁକ୍ଲିୟସ୍ ନଥାଏ, ଯେତେବେଳେ କି ୟୁକାରିଓଟିକ୍ କୋଷଗୁଡିକ ଜଟିଳ ଏବଂ ଅଙ୍ଗିକା ଧାରଣ କରନ୍ତି। ଉଦ୍ଭିଦ ଏବଂ ପ୍ରାଣୀ କୋଷଗୁଡିକ ସମାନତା ବାଣ୍ଟନ୍ତି କିନ୍ତୁ ଉଦ୍ଭିଦରେ କୋଷ କାନ୍ଥ ଏବଂ କ୍ଲୋରୋପ୍ଲାଷ୍ଟର ଉପସ୍ଥିତି ପରି ମୁଖ୍ୟ ପାର୍ଥକ୍ୟ ମଧ୍ୟ ଅଛି।",
+    practiceHeader: "ଅଭ୍ୟାସ ପ୍ରଶ୍ନ",
+    q1: "ପ୍ରୋକାରିଓଟିକ୍ ଏବଂ ୟୁକାରିଓଟିକ୍ କୋଷ ମଧ୍ୟରେ ମୁଖ୍ୟ ପାର୍ଥକ୍ୟ କ’ଣ?",
+    q2: "ମାଇଟୋକଣ୍ଡ୍ରିଆକୁ 'କୋଷର ଶକ୍ତି ଗୃହ' କାହିଁକି କୁହାଯାଏ?",
+    q3: "କେବଳ ଉଦ୍ଭିଦ କୋଷରେ ମିଳୁଥିବା ତିନୋଟି ଅଙ୍ଗିକା ତାଲିକା କରନ୍ତୁ।",
+    q4: "ଗୋଲ୍ଗି ଉପକରଣର କାର୍ଯ୍ୟ ବୁଝାନ୍ତୁ।",
+    backLink: "&larr; ଜୀବବିଜ୍ଞାନ ବିଷୟକୁ ଫେରିଯାଆନ୍ତୁ"
+  },
+  ta: {
+    pageTitle: "செல் அமைப்பு மற்றும் செயல்பாடு",
+    mainHeader: "செல் அமைப்பு மற்றும் செயல்பாடு",
+    subHeader: "செல் வகைகள் மற்றும் அவற்றின் செயல்பாடுகள் உட்பட வாழ்க்கையின் கட்டுமான கூறுகளைக் கண்டறியவும்",
+    introHeader: "அறிமுகம்",
+    introParagraph: "<strong>செல்</strong> என்பது வாழ்க்கையின் அடிப்படை கட்டமைப்பு மற்றும் செயல்பாட்டு அலகு ஆகும். அனைத்து உயிரினங்களும் செல்களால் ஆனவை, அவை உயிர்வாழ்வதற்கான அத்தியாவசிய செயல்முறைகளை மேற்கொள்கின்றன. செல்கள் ஒற்றை அலகுகளாக (ஒருசெல் உயிரினங்கள்) அல்லது சிக்கலான உயிரினங்களின் (பலசெல்) ஒரு பகுதியாக இருக்கலாம்.",
+    figCap1: "செல்கள் வாழ்க்கையின் அடிப்படை அலகுகள்",
+    typesHeader: "செல்களின் வகைகள்",
+    prokaryotic: "<strong>புரோகாரியோடிக் செல்கள்</strong>: உண்மையான கரு இல்லாத எளிய செல்கள் (எ.கா., பாக்டீரியா). டிஎன்ஏ சைட்டோபிளாஸில் சுதந்திரமாக உள்ளது.",
+    eukaryotic: "<strong>யூகாரியோடிக் செல்கள்</strong>: மிகவும் சிக்கலானவை, உண்மையான கரு மற்றும் சவ்வு-மூடிய உறுப்புகளுடன் (எ.கா., தாவரங்கள், விலங்குகள், பூஞ்சைகள்).",
+    figCap2: "புரோகாரியோடிக் மற்றும் யூகாரியோடிக் செல்களுக்கு இடையிலான ஒப்பீடு",
+    theoryHeader: "செல் கோட்பாடு",
+    theoryIntro: "செல் கோட்பாடு கூறுகிறது:",
+    theoryPoint1: "அனைத்து உயிரினங்களும் ஒன்று அல்லது அதற்கு மேற்பட்ட செல்களால் ஆனவை.",
+    theoryPoint2: "செல் என்பது உயிரினங்களில் கட்டமைப்பு மற்றும் செயல்பாட்டின் அடிப்படை அலகு.",
+    theoryPoint3: "அனைத்து செல்களும் முன்பே இருக்கும் செல்களில் இருந்து எழுகின்றன.",
+    figCap3: "செல் கோட்பாட்டின் அடிப்படைக் கொள்கைகள்",
+    organellesHeader: "செல் உறுப்புகள் மற்றும் செயல்பாடுகள்",
+    organellesIntro: "யூகாரியோடிக் செல்கள் <strong>உறுப்புகள்</strong> எனப்படும் சிறப்பு அமைப்புகளைக் கொண்டுள்ளன, அவை வெவ்வேறு செயல்பாடுகளைச் செய்கின்றன:",
+    nucleus: "<strong>கரு</strong>: கட்டுப்பாட்டு மையம்; டிஎன்ஏவை சேமிக்கிறது.",
+    mitochondria: "<strong>மைட்டோகாண்ட்ரியா</strong>: செல்லின் ஆற்றல் மையம்; ஆற்றலை (ATP) உருவாக்குகிறது.",
+    chloroplasts: "<strong>குளோரோபிளாஸ்ட்கள்</strong> (தாவரங்கள் மட்டும்): ஒளிச்சேர்க்கையை மேற்கொள்கின்றன.",
+    er: "<strong>எண்டோபிளாஸ்மிக் ரெட்டிகுலம் (ER)</strong>: கடினமான ER புரதங்களை உருவாக்க உதவுகிறது; மென்மையான ER லிப்பிட்களை உருவாக்குகிறது.",
+    golgi: "<strong>கோல்கி உபகரணம்</strong>: புரதங்களை மாற்றியமைத்து பொதி செய்கிறது.",
+    lysosomes: "<strong>லைசோசோம்கள்</strong>: கழிவுகளை உடைக்க நொதிகளைக் கொண்டிருக்கின்றன.",
+    figCap4: "ஒரு பொதுவான யூகாரியோடிக் செல்லில் உள்ள முக்கிய உறுப்புகள்",
+    plantAnimalHeader: "தாவரம் மற்றும் விலங்கு செல்கள்",
+    plantAnimalIntro: "இரண்டும் யூகாரியோடிக் என்றாலும், சில முக்கிய வேறுபாடுகள் உள்ளன:",
+    plantFeatures: "தாவர செல்களில் <strong>செல் சுவர்</strong>, குளோரோபிளாஸ்ட்கள் மற்றும் ஒரு பெரிய மத்திய வெற்றிடம் உள்ளது.",
+    animalFeatures: "விலங்கு செல்களில் செல் சுவர் மற்றும் குளோரோபிளாஸ்ட்கள் இல்லை, ஆனால் சிறிய வெற்றிடங்கள் மற்றும் சென்ட்ரியோல்கள் உள்ளன.",
+    figCap5: "தாவர மற்றும் விலங்கு செல்களுக்கு இடையிலான வேறுபாடுகள்",
+    summaryHeader: "சுருக்கம்",
+    summaryParagraph: "செல்கள் வாழ்க்கையின் அடிப்படை அலகுகள். புரோகாரியோடிக் செல்கள் எளிமையானவை மற்றும் கரு இல்லை, அதே நேரத்தில் யூகாரியோடிக் செல்கள் சிக்கலானவை மற்றும் உறுப்புகளைக் கொண்டிருக்கின்றன. தாவர மற்றும் விலங்கு செல்கள் ஒற்றுமைகளைப் பகிர்ந்து கொள்கின்றன, ஆனால் தாவரங்களில் செல் சுவர் மற்றும் குளோரோபிளாஸ்ட்கள் இருப்பது போன்ற முக்கிய வேறுபாடுகளும் உள்ளன.",
+    practiceHeader: "பயிற்சி கேள்விகள்",
+    q1: "புரோகாரியோடிக் மற்றும் யூகாரியோடிக் செல்களுக்கு இடையிலான முக்கிய வேறுபாடுகள் என்ன?",
+    q2: "மைட்டோகாண்ட்ரியா ஏன் 'செல்லின் ஆற்றல் மையம்' என்று அழைக்கப்படுகிறது?",
+    q3: "தாவர செல்களில் மட்டுமே காணப்படும் மூன்று உறுப்புகளைப் பட்டியலிடுங்கள்.",
+    q4: "கோல்கி உபகரணத்தின் செயல்பாட்டை விளக்கவும்.",
+    backLink: "&larr; உயிரியல் தலைப்புகளுக்குத் திரும்பு"
+  }
+};
+
+const languageButtons = document.querySelectorAll(".language-switcher button");
+
+function changeLanguage(lang) {
+  const elements = document.querySelectorAll('[data-key]');
+  elements.forEach(element => {
+    const key = element.getAttribute('data-key');
+    if (translations[lang] && translations[lang][key]) {
+      element.innerHTML = translations[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+
+  languageButtons.forEach(button => {
+    button.classList.remove('active');
+  });
+  document.querySelector(`.language-switcher button[onclick="changeLanguage('${lang}')"]`).classList.add('active');
+}
+
+// Set default language on load
+document.addEventListener('DOMContentLoaded', () => {
+  changeLanguage('en');
+});
+</script>
+
+</body>
+</html>

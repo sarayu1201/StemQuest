@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subjects - STEM Explorer</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --accent: #4cc9f0;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --yellow: #facc15;
+      --yellow-dark: #eab308;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    header h1 {
+      font-size: 2rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Navigation */
+    nav {
+      display: flex;
+    }
+    
+    #nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    #nav-menu li {
+      position: relative;
+    }
+    
+    #nav-menu li a {
+      color: white;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    #nav-menu li a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.5s ease;
+      z-index: -1;
+    }
+    
+    #nav-menu li a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    #nav-menu li a:hover::before {
+      left: 100%;
+    }
+    
+    #nav-menu li a[aria-current="page"] {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .page-header {
+      text-align: center;
+      padding: 2rem 1rem;
+      margin: 2rem auto;
+      max-width: 900px;
+    }
+    
+    .page-header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .page-header p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    /* Subjects Grid */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin: 3rem 0;
+    }
+    
+    .subject-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+    }
+    
+    .subject-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    
+    .subject-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .subject-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+    
+    .subject-title {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    
+    .subject-desc {
+      color: var(--gray);
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+    
+    /* Button Styles */
+    .learn-btn {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      width: 100%;
+      font-size: 1.1rem;
+    }
+    
+    .learn-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.5s ease;
+      z-index: -1;
+    }
+    
+    .learn-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+    }
+    
+    .learn-btn:hover::before {
+      left: 100%;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: auto;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      #nav-menu {
+        gap: 0.8rem;
+      }
+      
+      #nav-menu li a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .page-header p {
+        font-size: 1.1rem;
+      }
+      
+      .subjects-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .subject-card {
+        padding: 2rem 1.5rem;
+        min-height: 280px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      
+      #nav-menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      
+      .subject-card {
+        padding: 1.5rem;
+      }
+      
+      .subject-icon {
+        font-size: 3rem;
+      }
+      
+      .subject-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header data-aos="fade-down">
+    <h1>STEM Explorer</h1>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="student-login.html">Login/Register</a></li>
+        <li><a href="subjects.html" aria-current="page">Subjects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="teacher-login.html">Teacher/Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header" data-aos="zoom-in" data-aos-delay="100">
+      <h1>Explore STEM Subjects</h1>
+      <p>Discover exciting topics in Science, Mathematics, Technology, and Engineering designed for your grade level. Click on any subject to start learning with interactive lessons and fun challenges!</p>
+    </div>
+    
+    <div class="subjects-grid">
+      <div class="subject-card" tabindex="0" role="button" onclick="location.href='science-learning.html';" 
+           data-aos="fade-right" data-aos-delay="200">
+        <div>
+          <div class="subject-icon">
+            <i class="fas fa-flask"></i>
+          </div>
+          <div class="subject-title">Science</div>
+          <div class="subject-desc">Explore physics, chemistry, biology, and environmental science through interactive experiments and videos.</div>
+        </div>
+        <button class="learn-btn" onclick="event.stopPropagation(); location.href='science-learning.html';">Start Learning</button>
+      </div>
+
+      <div class="subject-card" tabindex="0" role="button" onclick="location.href='mathematics.html';" 
+           data-aos="fade-left" data-aos-delay="200">
+        <div>
+          <div class="subject-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div class="subject-title">Mathematics</div>
+          <div class="subject-desc">Master algebra, geometry, statistics, and more with engaging lessons and problem-solving games.</div>
+        </div>
+        <button class="learn-btn" onclick="event.stopPropagation(); location.href='mathematics.html';">Start Learning</button>
+      </div>
+
+      <div class="subject-card" tabindex="0" role="button" onclick="location.href='technology.html';" 
+           data-aos="fade-right" data-aos-delay="300">
+        <div>
+          <div class="subject-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <div class="subject-title">Technology</div>
+          <div class="subject-desc">Learn basic programming, robotics, and digital skills, designed to spark your curiosity in tech innovation.</div>
+        </div>
+        <button class="learn-btn" onclick="event.stopPropagation(); location.href='technology.html';">Start Learning</button>
+      </div>
+
+      <div class="subject-card" tabindex="0" role="button" onclick="location.href='engineering.html';" 
+           data-aos="fade-left" data-aos-delay="300">
+        <div>
+          <div class="subject-icon">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <div class="subject-title">Engineering</div>
+          <div class="subject-desc">Dive into simple machines, design challenges, and hands-on projects that bring engineering concepts to life.</div>
+        </div>
+        <button class="learn-btn" onclick="event.stopPropagation(); location.href='engineering.html';">Start Learning</button>
+      </div>
+    </div>
+  </main>
+
+  <footer data-aos="fade-up">
+    © 2025 STEM Explorer. All rights reserved.
+  </footer>
+
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS library for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+      
+      // Add click events to buttons for demonstration
+      const buttons = document.querySelectorAll('.learn-btn');
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "";
+          }, 200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

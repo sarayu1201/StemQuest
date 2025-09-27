@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technology Learning - STEM Explorer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Color variables for consistent theme */
+    :root {
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --primary-light: #4338ca;
+      --accent: #4361ee;
+      --accent-hover: #3f37c9;
+      --background: #f0f9ff;
+      --card-bg: #ffffff;
+      --text-light: #ffffff;
+      --text-dark: #ffffff;
+      --text-gray: #64748b;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --success: #22c55e;
+      --border: #e2e8f0;
+    }
+    
+    /* Animation keyframes */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--background);
+      margin: 0; 
+      padding: 0;
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      padding: 1rem 2rem;
+      color: var(--text-light);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+    }
+    
+    nav ul {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    
+    nav ul li a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    nav ul li a:hover,
+    nav ul li a[aria-current="page"] {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    main {
+      max-width: 1200px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+    
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    h1:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    
+    .intro {
+      font-size: 1.2rem;
+      color: var(--text-gray);
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    
+    .subject-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .topic {
+      margin-bottom: 3rem;
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    .topic-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .topic h2 {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.9rem;
+      margin: 0;
+    }
+    
+    .topic-icon {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    
+    .lesson-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .lesson-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 8px 25px rgba(49, 46, 129, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: slideIn 0.5s ease-out;
+    }
+    
+    .lesson-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(49, 46, 129, 0.2);
+    }
+    
+    .lesson-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    
+    .lesson-title {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    .lesson-desc {
+      color: var(--text-gray);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    
+    .lesson-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-gray);
+    }
+    
+    .lesson-duration {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    
+    .lesson-level {
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    
+    .start-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 10px rgba(49, 46, 129, 0.3);
+    }
+    
+    .start-btn:hover {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(49, 46, 129, 0.4);
+    }
+    
+    .start-btn:active {
+      transform: translateY(0);
+    }
+    
+    .back-link {
+      margin-top: 3rem;
+      text-align: center;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--card-bg);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px var(--shadow);
+      transition: all 0.3s ease;
+    }
+    
+    .back-btn:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-gray);
+      font-size: 0.9rem;
+      background: var(--card-bg);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      margin-top: 3rem;
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .lesson-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .topic-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <i class="fas fa-atom"></i>
+      <span>STEM Explorer</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="homepage.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="student-login.html"><i class="fas fa-user-graduate"></i> Student Login</a></li>
+        <li><a href="subjects.html"><i class="fas fa-book"></i> Subjects</a></li>
+        <li><a href="games.html"><i class="fas fa-gamepad"></i> Games</a></li>
+        <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+        <li><a href="resources.html"><i class="fas fa-file-alt"></i> Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="subject-icon">
+        <i class="fas fa-laptop-code"></i>
+      </div>
+      <h1>Technology Learning</h1>
+      <p class="intro">Learn basic programming, robotics, and digital skills designed to spark your curiosity and innovation in technology. Explore interactive lessons and build practical skills for the digital age.</p>
+    </div>
+
+    <section class="topic" aria-label="Programming lessons">
+      <div class="topic-header">
+        <div class="topic-icon">
+          <i class="fas fa-code"></i>
+        </div>
+        <h2>Programming Topics</h2>
+      </div>
+      <ul class="lesson-list">
+        <li class="lesson-card">
+          <div class="lesson-title">Introduction to Programming</div>
+          <div class="lesson-desc">Understand programming basics, including variables, loops, and conditionals through interactive examples.</div>
+          <div class="lesson-meta">
+            <span class="lesson-duration"><i class="fas fa-clock"></i> 45 min</span>
+            <span class="lesson-level">Beginner</span>
+          </div>
+          <button class="start-btn" onclick="location.href='programming-intro.html'">
+            <i class="fas fa-play-circle"></i> Start Lesson
+          </button>
+        </li>
+        <li class="lesson-card">
+          <div class="lesson-title">Scratch Coding</div>
+          <div class="lesson-desc">Learn to create fun animations and games using Scratch visual programming with drag-and-drop blocks.</div>
+          <div class="lesson-meta">
+            <span class="lesson-duration"><i class="fas fa-clock"></i> 60 min</span>
+            <span class="lesson-level">Beginner</span>
+          </div>
+          <button class="start-btn" onclick="location.href='scratch-coding.html'">
+            <i class="fas fa-play-circle"></i> Start Lesson
+          </button>
+        </li>
+        <li class="lesson-card">
+          <div class="lesson-title">JavaScript Basics</div>
+          <div class="lesson-desc">Explore basic JavaScript programming for interactive web development and create your first web app.</div>
+          <div class="lesson-meta">
+            <span class="lesson-duration"><i class="fas fa-clock"></i> 75 min</span>
+            <span class="lesson-level">Intermediate</span>
+          </div>
+          <button class="start-btn" onclick="location.href='javascript-basics.html'">
+            <i class="fas fa-play-circle"></i> Start Lesson
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="topic" aria-label="Robotics lessons">
+      <div class="topic-header">
+        <div class="topic-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h2>Robotics Topics</h2>
+      </div>
+      <ul class="lesson-list">
+        <li class="lesson-card">
+          <div class="lesson-title">Introduction to Robotics</div>
+          <div class="lesson-desc">Explore fundamental robotics concepts, history, and common components used in modern robots.</div>
+          <div class="lesson-meta">
+            <span class="lesson-duration"><i class="fas fa-clock"></i> 50 min</span>
+            <span class="lesson-level">Beginner</span>
+          </div>
+          <button class="start-btn" onclick="location.href='robotics-intro.html'">
+            <i class="fas fa-play-circle"></i> Start Lesson
+          </button>
+        </li>
+        <li class="lesson-card">
+          <div class="lesson-title">Building Simple Robots</div>
+          <div class="lesson-desc">Learn how to assemble basic robot kits, understand sensors and controls through hands-on activities.</div>
+          <div class="lesson-meta">
+            <span class="lesson-duration"><i class="fas fa-clock"></i> 90 min</span>
+            <span class="lesson-level">Intermediate</span>
+          </div>
+          <button class="start-btn" onclick="location.href='robotics-building.html'">
+            <i class="fas fa-play-circle"></i> Start Lesson
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="topic" aria-label="Digital Skills lessons">
+      <div class="topic-header">
+        <div class="topic-icon">
+          <i class="fas fa-laptop"></i>
+        </div>
+        <h2>Digital Skills Topics</h2>
+      </div>
+      <ul class="lesson-list">
+        <li class="lesson-card">
+          <div class="lesson-title">Computer Basics</div>
+          <div class="lesson-desc">Understand parts of a computer, operating systems, and how to use basic software tools effectively.</div>
+          <div class="lesson-meta">
+            <span class="lesson-duration"><i class="fas fa-clock"></i> 40 min</span>
+            <span class="lesson-level">Beginner</span>
+          </div>
+          <button class="start-btn" onclick="location.href='computer-basics.html'">
+            <i class="fas fa-play-circle"></i> Start Lesson
+          </button>
+        </li>
+        <li class="lesson-card">
+          <div class="lesson-title">Internet Safety</div>
+          <div class="lesson-desc">Learn about safe and responsible use of the internet, privacy protection, and digital citizenship.</div>
+          <div class="lesson-meta">
+            <span class="lesson-duration"><i class="fas fa-clock"></i> 55 min</span>
+            <span class="lesson-level">Beginner</span>
+          </div>
+          <button class="start-btn" onclick="location.href='internet-safety.html'">
+            <i class="fas fa-play-circle"></i> Start Lesson
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <div class="back-link">
+      <a href="subjects.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Subjects
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 STEM Explorer. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add animation to lesson cards
+      const lessonCards = document.querySelectorAll('.lesson-card');
+      lessonCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+      });
+      
+      // Add hover effect to buttons
+      const buttons = document.querySelectorAll('.start-btn');
+      buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-2px)';
+        });
+        button.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

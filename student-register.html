@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Register - STEM Explorer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+     
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .register-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      width: 450px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+    .register-icon {
+      font-size: 60px;
+      color: #3c8ce7;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .input-group {
+      margin-bottom: 15px;
+      position: relative;
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input {
+      width: 90%;
+      padding: 12px 40px 12px 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .input-icon {
+      position: absolute;
+      right: 12px;
+      top: 38px;
+      color: #aaa;
+    }
+    button {
+      background: #3c8ce7;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      width: 100%;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    button:hover {
+      background: #3276d1;
+      transform: translateY(-2px);
+    }
+    .message {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .error {
+      color: #e74c3c;
+    }
+    .success {
+      color: #2ecc71;
+    }
+    .login-link {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .login-link a {
+      color: #3c8ce7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container" data-aos="zoom-in" data-aos-delay="100">
+    <div class="register-icon">
+      <i class="fas fa-user-plus"></i>
+    </div>
+    <h2>Student Register</h2>
+    <form id="registerForm" autocomplete="off">
+      <div class="input-group">
+        <label for="fullName">Full Name</label>
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <i class="fas fa-envelope input-icon"></i>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" id="password" name="password" placeholder="Enter password" required />
+      </div>
+
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required />
+      </div>
+
+      <button type="submit">Register</button>
+      <div class="message" id="msg"></div>
+
+      <div class="login-link">
+        Already have an account? <a href="student-login.html">Login here</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({ duration: 800, once: true, offset: 100 });
+
+      const form = document.getElementById('registerForm');
+      const msg = document.getElementById('msg');
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+
+        const fullName = form.fullName.value.trim();
+        const email = form.email.value.trim();
+        const password = form.password.value;
+        const confirmPassword = form.confirmPassword.value;
+
+        if (fullName === '' || email === '' || password === '' || confirmPassword === '') {
+          msg.className = 'message error';
+          msg.textContent = "All fields are required.";
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          msg.className = 'message error';
+          msg.textContent = "Passwords do not match.";
+          return;
+        }
+
+        msg.className = 'message success';
+        msg.textContent = `Registration successful! Redirecting to login...`;
+
+        // simulate success & redirect
+        setTimeout(() => {
+          window.location.href = "student-login.html"; 
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline Resources - STEM Explorer</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --accent: #4cc9f0;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --success: #4caf50;
+      --warning: #ff9800;
+      --danger: #f44336;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .intro {
+      font-size: 1.2rem;
+      color: var(--gray);
+      max-width: 750px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    /* Navigation */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-radius: 15px;
+      padding: 1rem 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 3rem;
+    }
+    
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+    
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    
+    .nav-menu a {
+      font-weight: 500;
+      color: var(--dark);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-menu a[aria-current="page"] {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    
+    .nav-menu a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 2px;
+    }
+    
+    /* Filter Section */
+    .filter-section {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--light-gray);
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      flex: 1;
+      max-width: 400px;
+    }
+    
+    .search-box input {
+      border: none;
+      background: transparent;
+      padding: 0.5rem;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+    }
+    
+    .search-box i {
+      color: var(--gray);
+    }
+    
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    
+    .filter-btn {
+      background: var(--light-gray);
+      color: var(--dark);
+      border: none;
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: white;
+    }
+    
+    /* Resource Cards */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .resource-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .resource-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    
+    .resource-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .resource-category {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .resource-title {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .resource-title i {
+      margin-right: 0.8rem;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+    
+    .resource-desc {
+      color: var(--gray);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    
+    .resource-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+    
+    .resource-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    
+    .download-btn {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0.9rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .download-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.5s ease;
+      z-index: -1;
+    }
+    
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+    }
+    
+    .download-btn:hover::before {
+      left: 100%;
+    }
+    
+    .download-btn i {
+      margin-left: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .download-btn:hover i {
+      transform: translateX(3px);
+    }
+    
+    /* Downloads Section */
+    .downloads-section {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 3rem;
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      color: var(--dark);
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+    
+    .downloads-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .download-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem;
+      border-bottom: 1px solid var(--light-gray);
+      transition: background 0.3s ease;
+    }
+    
+    .download-item:hover {
+      background: var(--light-gray);
+    }
+    
+    .download-item:last-child {
+      border-bottom: none;
+    }
+    
+    .download-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .download-icon {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+    
+    .download-details {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .download-name {
+      font-weight: 600;
+    }
+    
+    .download-meta {
+      color: var(--gray);
+      font-size: 0.9rem;
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .download-status {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+    }
+    
+    .progress-circle {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) 0%, var(--light-gray) 0%);
+      position: relative;
+    }
+    
+    .progress-circle::after {
+      content: attr(data-progress)"%";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: var(--dark);
+    }
+    
+    .completed .progress-circle {
+      background: conic-gradient(var(--success) 100%, var(--light-gray) 0%);
+    }
+    
+    .completed .download-status span:last-child {
+      color: var(--success);
+      font-weight: 600;
+    }
+    
+    /* Back Link */
+    .back-link {
+      margin-top: 3rem;
+      text-align: center;
+    }
+    
+    .back-link a {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      background: rgba(67, 97, 238, 0.1);
+    }
+    
+    .back-link a:hover {
+      background: rgba(67, 97, 238, 0.2);
+      transform: translateX(-5px);
+    }
+    
+    .back-link a i {
+      margin-right: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .back-link a:hover i {
+      transform: translateX(-3px);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 968px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      
+      .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding: 1.5rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .intro {
+        font-size: 1.1rem;
+      }
+      
+      .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .search-box {
+        max-width: 100%;
+      }
+      
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .section-title {
+        font-size: 1.6rem;
+      }
+      
+      .download-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .download-status {
+        align-self: flex-end;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .section-title {
+        font-size: 1.4rem;
+      }
+      
+      .resource-card {
+        padding: 1.5rem;
+      }
+      
+      .downloads-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav class="nav-container" data-aos="fade-down">
+      <div class="logo">STEM Explorer</div>
+      <ul class="nav-menu">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="student-login.html">Login/Register</a></li>
+        <li><a href="subjects.html">Subjects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="resources.html" aria-current="page">Offline Resources</a></li>
+      </ul>
+    </nav>
+
+    <header class="page-header" data-aos="fade-up">
+      <h1>Offline Learning Resources</h1>
+      <p class="intro">Download your favorite lessons, games, and study materials to learn anytime, anywhere—even without internet connectivity.</p>
+    </header>
+
+    <!-- Filter Section -->
+    <div class="filter-section" data-aos="fade-up" data-aos-delay="100">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="resourceSearch" placeholder="Search resources..." aria-label="Search resources">
+      </div>
+      
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All Resources</button>
+        <button class="filter-btn" data-filter="science">Science</button>
+        <button class="filter-btn" data-filter="math">Mathematics</button>
+        <button class="filter-btn" data-filter="technology">Technology</button>
+        <button class="filter-btn" data-filter="engineering">Engineering</button>
+      </div>
+    </div>
+
+    <!-- Resources Grid -->
+    <div class="resources-grid">
+      <div class="resource-card" data-category="science" data-aos="fade-right" data-aos-delay="200">
+        <div class="resource-category">Science</div>
+        <div class="resource-title">
+          <i class="fas fa-atom"></i>
+          <span>Biology Basics</span>
+        </div>
+        <div class="resource-desc">
+          Learn the fundamentals of biology with this comprehensive guide. Perfect for beginners and advanced learners alike.
+        </div>
+        <div class="resource-meta">
+          <span><i class="far fa-file-pdf"></i> PDF • 2.4 MB</span>
+          <span><i class="far fa-clock"></i> 15 min</span>
+        </div>
+        <a class="download-btn" href="./Biology_Basics_for_School_Students (9).pdf" download><button style="border: none;color:white;background-color: transparent;" data-file="science_lesson1.pdf">
+          <i class="fas fa-download"></i> Download
+        </button></a>
+      </div>
+
+      <div class="resource-card" data-category="math" data-aos="fade-right" data-aos-delay="300">
+        <div class="resource-category">Mathematics</div>
+        <div class="resource-title">
+          <i class="fas fa-gamepad"></i>
+          <span>Math Puzzle Pack</span>
+        </div>
+        <div class="resource-desc">
+          Challenge your math skills with this fun puzzle pack. Includes Sudoku, KenKen, and other math-based puzzles.
+        </div>
+        <div class="resource-meta">
+          <span><i class="far fa-file-archive"></i> ZIP • 18.7 MB</span>
+          <span><i class="fas fa-puzzle-piece"></i> Interactive</span>
+        </div>
+        <a class="download-btn" href="./Biology_Basics_for_School_Students (9).pdf" download><button style="border: none;color:white;background-color: transparent;" data-file="science_lesson1.pdf">
+          <i class="fas fa-download"></i> Download
+        </button></a>
+      </div>
+
+      <div class="resource-card" data-category="technology" data-aos="fade-right" data-aos-delay="400">
+        <div class="resource-category">Technology</div>
+        <div class="resource-title">
+          <i class="fas fa-code"></i>
+          <span>Coding Basics</span>
+        </div>
+        <div class="resource-desc">
+          Get started with coding through this engaging video tutorial. Learn HTML, CSS, and JavaScript fundamentals.
+        </div>
+        <div class="resource-meta">
+          <span><i class="far fa-file-video"></i> MP4 • 45.2 MB</span>
+          <span><i class="far fa-clock"></i> 22 min</span>
+      </div>
+        <a class="download-btn" href="./Biology_Basics_for_School_Students (9).pdf" download><button style="border: none;color:white;background-color: transparent;" data-file="science_lesson1.pdf">
+          <i class="fas fa-download"></i> Download
+        </button></a>
+      </div>
+
+      <div class="resource-card" data-category="engineering" data-aos="fade-left" data-aos-delay="200">
+        <div class="resource-category">Engineering</div>
+        <div class="resource-title">
+          <i class="fas fa-tools"></i>
+          <span>Engineering Projects</span>
+        </div>
+        <div class="resource-desc">
+          Step-by-step instructions for 10 engineering projects you can build at home. Perfect for STEM enthusiasts.
+        </div>
+        <div class="resource-meta">
+          <span><i class="far fa-file-pdf"></i> PDF • 5.1 MB</span>
+          <span><i class="far fa-clock"></i> 30 min</span>
+     </div>
+        <a class="download-btn" href="./Biology_Basics_for_School_Students (9).pdf" download><button style="border: none;color:white;background-color: transparent;" data-file="science_lesson1.pdf">
+          <i class="fas fa-download"></i> Download
+        </button></a>
+      </div>
+
+      <div class="resource-card" data-category="math" data-aos="fade-left" data-aos-delay="300">
+        <div class="resource-category">Mathematics</div>
+        <div class="resource-title">
+          <i class="fas fa-calculator"></i>
+          <span>Math Exercises</span>
+        </div>
+        <div class="resource-desc">
+          Practice your math skills with these interactive exercises. Covers algebra, geometry, and calculus concepts.
+        </div>
+        <div class="resource-meta">
+          <span><i class="far fa-file-archive"></i> ZIP • 12.3 MB</span>
+          <span><i class="fas fa-mobile-alt"></i> Mobile Friendly</span>
+     </div>
+        <a class="download-btn" href="./Biology_Basics_for_School_Students (9).pdf" download><button style="border: none;color:white;background-color: transparent;" data-file="science_lesson1.pdf">
+          <i class="fas fa-download"></i> Download
+        </button></a>
+      </div>
+
+      <div class="resource-card" data-category="science" data-aos="fade-left" data-aos-delay="400">
+        <div class="resource-category">Science</div>
+        <div class="resource-title">
+          <i class="fas fa-flask"></i>
+          <span>Science Experiments</span>
+        </div>
+        <div class="resource-desc">
+          25 safe and exciting science experiments you can do at home. Includes detailed instructions and explanations.
+        </div>
+        <div class="resource-meta">
+          <span><i class="far fa-file-pdf"></i> PDF • 8.9 MB</span>
+          <span><i class="far fa-clock"></i> 45 min</span>
+        </div>
+        <a class="download-btn" href="./Biology_Basics_for_School_Students (9).pdf" download><button style="border: none;color:white;background-color: transparent;" data-file="science_lesson1.pdf">
+          <i class="fas fa-download"></i> Download
+        </button></a>
+      </div>
+    </div>
+
+    <!-- Downloads Section -->
+    <section class="downloads-section" data-aos="fade-up" data-aos-delay="200">
+      <div class="section-header">
+        <h2 class="section-title">Your Downloads</h2>
+      </div>
+      <p class="intro">Manage your downloaded resources for offline use</p>
+      
+      <ul class="downloads-list" id="downloadsList">
+        <li class="download-item completed" data-aos="fade-right" data-aos-delay="300">
+          <div class="download-info">
+            <div class="download-icon">📄</div>
+            <div class="download-details">
+              <div class="download-name">Biology Basics</div>
+              <div class="download-meta">
+                <span>2.4 MB</span>
+                <span>Downloaded: Today</span>
+              </div>
+            </div>
+          </div>
+          <div class="download-status">
+            <div class="progress-circle" data-progress="100"></div>
+            <span>Completed</span>
+          </div>
+        </li>
+        
+        <li class="download-item" data-aos="fade-right" data-aos-delay="400">
+          <div class="download-info">
+            <div class="download-icon">🎮</div>
+            <div class="download-details">
+              <div class="download-name">Math Puzzle Pack</div>
+              <div class="download-meta">
+                <span>18.7 MB</span>
+                <span>Downloading...</span>
+              </div>
+            </div>
+          </div>
+          <div class="download-status">
+            <div class="progress-circle" data-progress="65"></div>
+            <span>65%</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="back-link" aria-label="Back to subjects page" data-aos="fade-up" data-aos-delay="300">
+      <a href="subjects.html">
+        <i class="fas fa-arrow-left"></i> Back to Subjects
+      </a>
+    </nav>
+  </div>
+
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS library for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+      
+      // Filter functionality
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const resourceCards = document.querySelectorAll('.resource-card');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Remove active class from all buttons
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          
+          // Add active class to clicked button
+          button.classList.add('active');
+          
+          const filter = button.getAttribute('data-filter');
+          
+          // Show/hide resources based on filter
+          resourceCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+      
+      // Search functionality
+      const searchInput = document.getElementById('resourceSearch');
+      
+      searchInput.addEventListener('input', () => {
+        const searchTerm = searchInput.value.toLowerCase();
+        
+        resourceCards.forEach(card => {
+          const cardText = card.textContent.toLowerCase();
+          if (cardText.includes(searchTerm)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+      
+      // Download simulation
+      const downloadButtons = document.querySelectorAll('.download-btn');
+      const downloadsList = document.getElementById('downloadsList');
+      
+      downloadButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const fileName = button.getAttribute('data-file');
+          const resourceCard = button.closest('.resource-card');
+          const resourceName = resourceCard.querySelector('.resource-title span').textContent;
+          const resourceIcon = resourceCard.querySelector('.resource-title i').className;
+          
+          // Check if already in downloads
+          const existingItems = downloadsList.querySelectorAll('.download-name');
+          let alreadyExists = false;
+          
+          existingItems.forEach(item => {
+            if (item.textContent.includes(resourceName)) {
+              alreadyExists = true;
+            }
+          });
+          
+          if (!alreadyExists) {
+            // Create new download item
+            const newDownload = document.createElement('li');
+            newDownload.className = 'download-item';
+            newDownload.innerHTML = `
+              <div class="download-info">
+                <div class="download-icon"><i class="${resourceIcon}"></i></div>
+                <div class="download-details">
+                  <div class="download-name">${resourceName}</div>
+                  <div class="download-meta">
+                    <span>18.7 MB</span>
+                    <span>Downloading...</span>
+                  </div>
+                </div>
+              </div>
+              <div class="download-status">
+                <div class="progress-circle" data-progress="0"></div>
+                <span>0%</span>
+              </div>
+            `;
+            
+            downloadsList.appendChild(newDownload);
+            
+            // Simulate download progress
+            simulateDownload(newDownload, fileName);
+          }
+        });
+      });
+      
+      function simulateDownload(downloadElement, fileName) {
+        let progress = 0;
+        const progressCircle = downloadElement.querySelector('.progress-circle');
+        const progressText = downloadElement.querySelector('.download-status span:last-child');
+        const downloadMeta = downloadElement.querySelector('.download-meta span:last-child');
+        
+        const interval = setInterval(() => {
+          progress += Math.floor(Math.random() * 15) + 5;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            
+            downloadElement.classList.add('completed');
+            progressText.textContent = 'Completed';
+            downloadMeta.textContent = 'Downloaded: Just now';
+            
+            // Update the progress circle
+            progressCircle.style.background = `conic-gradient(var(--success) 100%, var(--light-gray) 0%)`;
+            progressCircle.setAttribute('data-progress', '100');
+          } else {
+            progressCircle.style.background = `conic-gradient(var(--primary) ${progress}%, var(--light-gray) 0%)`;
+            progressCircle.setAttribute('data-progress', progress);
+            progressText.textContent = `${progress}%`;
+          }
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
